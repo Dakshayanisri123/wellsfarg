@@ -1,0 +1,897 @@
+# PROJECT: SYNTHFORGE – CONFIGURABLE SYNTHETIC DATA GENERATOR
+
+## 1. Your Role
+
+Act as a senior frontend developer, UI/UX designer, and software architect.
+
+Build a complete, professional, modern, responsive frontend application named **SynthForge – Configurable Synthetic Data Generator**.
+
+This project is being developed for the Wells Fargo CodeITOn Hackathon 2026.
+
+Do not create just a landing page or static dashboard. Build a fully functional frontend prototype with working navigation, forms, schema configuration, data previews, interactive controls, validation visualizations, and download interactions.
+
+The application must be cleanly structured, modular, maintainable, and ready to integrate with a Python FastAPI backend.
+
+## 2. Project Objective
+
+SynthForge is a web-based platform that allows software developers, testers, and data engineers to generate realistic but entirely fictional synthetic datasets.
+
+Users should be able to:
+
+- Create schemas manually.
+- Import schema definitions using JSON Schema and SQL DDL.
+- Configure fields, data types, constraints, and validation rules.
+- Define relationships between entities and database tables.
+- Configure data distributions.
+- Generate valid, invalid, and anomalous synthetic data.
+- Select the number of records to generate.
+- Use random seeds for reproducible generation.
+- Preview generated datasets.
+- Validate datasets and view quality reports.
+- Export datasets in multiple formats.
+- Download schema, configuration, anomaly ledger, manifest, and quality reports.
+
+The platform must demonstrate four major use cases:
+
+1. Relational ETL testing.
+2. Streaming and pipeline event testing.
+3. API request and response payload testing.
+4. Web form testing.
+
+All generated data must be fictional. Never require real customer, employee, financial, or confidential production data.
+
+## 3. Technology Stack
+
+Use the following frontend technologies:
+
+- React.js
+- Vite
+- JavaScript (prefer JavaScript over TypeScript unless the existing repository already uses TypeScript).
+- CSS3 with modular or well-organized stylesheets.
+- React Router DOM for navigation.
+- Axios for backend API communication.
+- Recharts for charts and visualizations.
+- Lucide React for icons.
+
+Do not use Tailwind CSS.
+
+Use normal CSS with a consistent design system. Avoid unnecessary dependencies.
+
+If an existing GitHub repository already contains a frontend structure, inspect it first and preserve its architecture, conventions, and existing functionality. Do not overwrite or delete unrelated files.
+
+## 4. Overall Design and Theme
+
+Create a premium enterprise SaaS interface.
+
+The application should look like a professional data engineering and analytics product rather than a basic student project.
+
+Design inspiration:
+- Modern enterprise dashboards.
+- Data engineering platforms.
+- Professional developer tools.
+- Clean analytics applications.
+
+### Brand identity
+
+Application name: SynthForge
+
+Tagline: "Design. Generate. Validate. Test."
+
+Create a simple original logo using an appropriate icon and the SynthForge name.
+
+### Visual style
+
+- Deep navy sidebar.
+- White or very light grey main workspace.
+- Professional blue primary accent.
+- Subtle purple and teal supporting accents.
+- Light grey borders.
+- Soft shadows.
+- Rounded cards.
+- Clean typography.
+- Consistent spacing.
+- Professional tables and charts.
+
+Avoid excessive gradients, unnecessary animations, oversized text, and distracting backgrounds.
+
+Use a consistent color system:
+- Navy: sidebar and branding.
+- Blue: primary actions.
+- Green: successful validation.
+- Orange: warnings.
+- Red: errors and detected defects.
+- Purple: advanced data operations.
+
+Support desktop, tablet, and mobile layouts.
+
+## 5. Application Layout
+
+Create a persistent sidebar on desktop and a responsive navigation drawer on smaller screens.
+
+Sidebar navigation:
+
+1. Dashboard
+2. Schema Studio
+3. Relationship Builder
+4. Scenario Lab
+5. Generation Studio
+6. Data Preview
+7. Quality Inspector
+8. Export Center
+
+Include:
+- Application logo.
+- User/profile area.
+- Current project name.
+- Active navigation highlighting.
+- Help section.
+- Settings section.
+
+Create a top navigation bar containing:
+- Breadcrumbs.
+- Current project name.
+- Notification icon.
+- User profile menu.
+
+## 6. Page 1 – Dashboard
+
+Build a complete dashboard that introduces the SynthForge platform.
+
+Include:
+
+### Welcome section
+Title: "Welcome to SynthForge"
+
+Subtitle: "Your intelligent synthetic data generation workspace."
+
+### Statistics cards
+- Total datasets generated.
+- Total records generated.
+- Validation success rate.
+- Defects injected.
+
+Use meaningful demo values, clearly identified as demo data when they are not coming from the backend.
+
+### Quick actions
+- Create New Schema.
+- Import Schema.
+- Generate Dataset.
+- Explore Templates.
+
+### Recent activity
+Show a table containing:
+- Dataset name.
+- Scenario.
+- Record count.
+- Generation date.
+- Status.
+- Action to view details.
+
+### Quick-start templates
+Create four visually appealing template cards:
+
+1. Relational ETL.
+2. Streaming Events.
+3. API Payloads.
+4. Web Forms.
+
+Each card should have:
+- Icon.
+- Description.
+- Example data types.
+- Start Template button.
+
+Clicking a template should load its corresponding configuration into the workflow.
+
+## 7. Page 2 – Schema Studio
+
+This is a core feature.
+
+Create an interface where users can design a schema manually or import one.
+
+### Two main options
+
+A. Create Schema Manually.
+
+B. Import Existing Schema.
+
+### Schema creation form
+
+Allow users to define:
+- Schema name.
+- Description.
+- Entity/table name.
+- Fields.
+- Data types.
+- Required status.
+- Unique constraint.
+- Primary key.
+- Foreign key.
+- Minimum value.
+- Maximum value.
+- Minimum length.
+- Maximum length.
+- Allowed categories/enums.
+- Default value.
+- Pattern/format.
+- Field description.
+
+### Supported data types
+
+- Integer.
+- Decimal.
+- String.
+- Boolean.
+- Date.
+- Timestamp.
+- UUID.
+- Email.
+- URL.
+- Enum.
+- Array.
+- Nested JSON object.
+
+### Field management
+
+Users should be able to:
+- Add fields.
+- Edit fields.
+- Delete fields.
+- Reorder fields.
+- Mark required fields.
+- Set unique constraints.
+- Set validation rules.
+
+### Import functionality
+
+Support:
+
+1. JSON Schema files.
+2. SQL DDL files.
+
+Provide a drag-and-drop upload area and a normal file picker.
+
+After import:
+- Display the detected entities.
+- Display fields and data types.
+- Identify constraints and keys where supported.
+- Show parsing errors clearly.
+- Allow the user to edit the imported schema.
+- Allow the user to save the schema.
+
+Do not claim successful parsing if the file has not actually been parsed.
+
+For unsupported syntax, show a helpful error or warning.
+
+Provide example downloadable schema templates.
+
+Do not upload or store real production data.
+
+## 8. Page 3 – Relationship Builder
+
+Create a visual relationship editor.
+
+Users should be able to define relationships between entities.
+
+Support:
+- One-to-one.
+- One-to-many.
+- Many-to-many, if supported by the backend.
+- Primary keys.
+- Foreign keys.
+- Optional relationships.
+
+Show entities as connected visual cards or nodes.
+
+Example banking relationship:
+
+CUSTOMERS
+- customer_id (Primary Key)
+- name
+- email
+
+ACCOUNTS
+- account_id (Primary Key)
+- customer_id (Foreign Key)
+- balance
+
+TRANSACTIONS
+- transaction_id (Primary Key)
+- account_id (Foreign Key)
+- amount
+- transaction_date
+
+Show the relationship:
+
+CUSTOMERS → ACCOUNTS → TRANSACTIONS
+
+Allow users to select source entity, source field, target entity, target field, and relationship type.
+
+Show validation messages for missing or incompatible keys.
+
+Display a warning when a relationship may produce orphan records.
+
+Preserve referential integrity for valid records.
+
+## 9. Page 4 – Scenario Lab
+
+This page configures how synthetic data should be generated.
+
+Create a professional rule configuration interface.
+
+### A. Generation profiles
+
+Provide these predefined profiles:
+
+- All Valid.
+- Boundary Testing.
+- Negative Testing.
+- Mixed Quality.
+- Sparse Data.
+- High Volume.
+- Anomaly Rich.
+- Schema Drift.
+- Custom.
+
+Selecting a profile should populate relevant settings.
+
+### B. Distribution configuration
+
+Support:
+- Uniform distribution.
+- Normal distribution.
+- Weighted distribution.
+- Sequential values.
+- Skewed distribution.
+
+Let users configure the distribution parameters for individual fields.
+
+### C. Cross-field business rules
+
+Allow users to define relationships between field values.
+
+Examples:
+- End date must be after start date.
+- Transaction amount must be positive.
+- Total amount must equal quantity multiplied by unit price.
+- Status determines whether another field is required.
+
+### D. Anomaly Control Center
+
+This is a major feature.
+
+Provide controls for:
+
+- Null values.
+- Blank values.
+- Duplicate records.
+- Duplicate primary keys.
+- Invalid data types.
+- Invalid date formats.
+- Out-of-range values.
+- Excessive field lengths.
+- Invalid email formats.
+- Illegal characters.
+- Invalid enum values.
+- Broken foreign keys.
+- Orphan records.
+- Missing timestamps.
+- Late events.
+- Out-of-order events.
+- Volume spikes.
+- Distribution shifts.
+- Schema drift.
+- Cross-field inconsistencies.
+
+For each defect, provide:
+- Enable/disable control.
+- Target entity.
+- Target field.
+- Defect type.
+- Percentage or record count.
+- Injection method.
+- Optional record selection.
+
+Provide a valid/defective data percentage control.
+
+Example:
+- 90% valid.
+- 10% intentionally defective.
+
+Make sure the interface explains the difference between invalid data and unusual but valid anomalies.
+
+### E. Anomaly ledger configuration
+
+Explain that every deliberately injected defect should be traceable.
+
+Display the fields that will be recorded:
+- Record identifier.
+- Entity.
+- Field.
+- Defect type.
+- Original value, if available.
+- Modified value.
+- Injection reason.
+- Injection timestamp.
+
+## 10. Page 5 – Generation Studio
+
+This page controls the actual generation process.
+
+Allow users to configure:
+
+- Dataset name.
+- Selected schema.
+- Selected scenario profile.
+- Number of records per entity.
+- Random seed.
+- Output formats.
+- Generation settings.
+
+### Output formats
+
+Support selection of:
+- CSV.
+- JSON.
+- JSONL.
+- SQL INSERT.
+- XML.
+- Parquet, if backend support is available.
+
+### Reproducibility
+
+Include a random seed input.
+
+Explain that identical schema, configuration, and seed should produce identical datasets.
+
+### Generation action
+
+Add a prominent "Generate Dataset" button.
+
+On click:
+- Validate the configuration.
+- Send the generation request to the backend.
+- Show loading/progress states.
+- Display meaningful errors.
+- Prevent accidental duplicate submissions.
+- Display generation completion status.
+- Navigate to Data Preview or show a View Results action.
+
+Do not simulate successful generation when the backend request fails.
+
+If generation is unavailable because the backend is not connected, show a clearly labeled demo mode.
+
+## 11. Page 6 – Data Preview
+
+Create an interactive data exploration page.
+
+Display generated entities as separate tabs.
+
+For each entity, show:
+- Field names.
+- Generated records.
+- Record count.
+- Data type information.
+- Validity status.
+
+Provide:
+- Pagination.
+- Search.
+- Sorting.
+- Column filters.
+- Valid/invalid filters.
+- Anomaly filters.
+- Record detail view.
+
+Highlight defective cells using subtle red or orange indicators.
+
+When a user clicks a defective cell, show:
+- Defect type.
+- Field name.
+- Expected rule.
+- Actual value.
+- Related anomaly ledger entry.
+
+Display a clear empty state when no dataset has been generated.
+
+## 12. Page 7 – Quality Inspector
+
+This is another major feature.
+
+Build a complete dataset validation dashboard.
+
+### Quality metrics
+
+Display:
+- Total records.
+- Valid records.
+- Invalid records.
+- Expected injected defects.
+- Unexpected defects.
+- Missing values.
+- Duplicate records.
+- Schema violations.
+- Referential integrity violations.
+- Business rule violations.
+
+### Visualizations
+
+Use Recharts to create:
+- Valid vs invalid record chart.
+- Defects by category.
+- Field-level quality chart.
+- Entity-level validation chart.
+- Distribution comparison chart, if supported.
+
+### Validation results
+
+Show individual checks:
+
+- Required fields.
+- Data types.
+- Unique constraints.
+- Primary keys.
+- Foreign keys.
+- Value ranges.
+- Formats.
+- Cross-field rules.
+- Distribution checks.
+
+Use status labels:
+- Passed.
+- Warning.
+- Failed.
+- Expected injected defect.
+
+### Expected vs unexpected defects
+
+This is especially important.
+
+If the user intentionally injected 100 invalid email addresses and the validator detects those 100, show that the expected test defects were detected.
+
+If the validator finds additional unexpected problems, highlight them separately.
+
+Do not count deliberately injected defects as unexpected generator failures.
+
+### Quality report
+
+Provide an option to download the complete validation report.
+
+## 13. Page 8 – Export Center
+
+Create a professional file download interface.
+
+Show all generated artifacts:
+
+1. Generated datasets.
+2. Schema definition.
+3. Reusable generation configuration.
+4. Anomaly ledger.
+5. Generation manifest.
+6. Quality report.
+
+Suggested filenames:
+
+- customers.csv
+- accounts.json
+- transactions.jsonl
+- schema.json
+- config.json
+- anomaly_ledger.csv
+- manifest.json
+- quality_report.html
+
+Allow users to download individual files and, if supported by the backend, the complete package as a ZIP.
+
+Show:
+- File name.
+- File format.
+- File size.
+- Generation status.
+- Download action.
+
+Do not show fake download success if the file does not exist.
+
+## 14. Four Ready-Made Demo Scenarios
+
+These are mandatory demonstration workflows.
+
+### Scenario 1: Relational ETL Testing
+
+Create a banking dataset using:
+- Customers.
+- Accounts.
+- Transactions.
+
+Demonstrate:
+- Primary and foreign keys.
+- Multiple related entities.
+- Valid data.
+- Duplicate IDs.
+- Missing values.
+- Broken relationships.
+
+### Scenario 2: Streaming and Pipeline Events
+
+Create event data using:
+- event_id.
+- account_id.
+- event_type.
+- timestamp.
+- event_amount.
+- event_status.
+
+Demonstrate:
+- Late events.
+- Out-of-order events.
+- Missing events.
+- Sudden volume spikes.
+- JSONL output.
+
+Simulate event generation if an actual streaming platform is not available.
+
+### Scenario 3: API Testing
+
+Create fictional API payloads for:
+- Payment requests.
+- Account information.
+- Customer registration.
+
+Demonstrate:
+- Valid JSON.
+- Missing required fields.
+- Invalid data types.
+- Incorrect amounts.
+- Malformed payloads.
+
+Provide JSON output that can be used as test request and response data.
+
+### Scenario 4: Web Form Testing
+
+Create fictional registration form datasets with:
+- Name.
+- Email.
+- Phone.
+- Age.
+- Address.
+- Date of registration.
+
+Demonstrate:
+- Valid form submissions.
+- Empty fields.
+- Invalid email.
+- Invalid phone number.
+- Boundary values.
+- Excessive text lengths.
+
+Each scenario must load its corresponding schema and default configuration when selected.
+
+## 15. Additional Creative Features
+
+Include these features where practical:
+
+### A. Smart Anomaly Heatmap
+Show which fields and entities contain the most defects.
+
+### B. Before and After Comparison
+Show a clean dataset and its deliberately modified version.
+
+### C. Visual Pipeline Builder
+Show:
+
+Schema → Generation → Defect Injection → Validation → Export.
+
+### D. Replay Generation
+Allow users to reuse a previous configuration and random seed to reproduce a dataset.
+
+### E. One-Click Templates
+Quickly load the four demonstration scenarios.
+
+### F. Generation History
+Show previous dataset generation jobs and their statuses.
+
+These features should complement the mandatory workflow, not replace it.
+
+## 16. Backend API Integration
+
+The frontend must be prepared to integrate with a Python FastAPI backend.
+
+Create a centralized Axios API service.
+
+Use an environment variable:
+
+VITE_API_BASE_URL=http://localhost:8000
+
+Do not hardcode the backend URL in every component.
+
+Create separate API service modules for:
+
+- Schema operations.
+- Schema imports.
+- Relationship operations.
+- Generation operations.
+- Preview operations.
+- Validation operations.
+- Export operations.
+- History operations.
+
+Use clean, documented request and response handling.
+
+Suggested API contracts to coordinate with the backend developer:
+
+- POST /api/schemas
+- POST /api/schemas/import
+- GET /api/schemas
+- GET /api/schemas/{schema_id}
+- PUT /api/schemas/{schema_id}
+- POST /api/relationships
+- POST /api/scenarios
+- POST /api/generate
+- GET /api/generate/{job_id}
+- GET /api/datasets/{dataset_id}/preview
+- POST /api/datasets/{dataset_id}/validate
+- GET /api/datasets/{dataset_id}/report
+- GET /api/datasets/{dataset_id}/download
+- GET /api/history
+
+These are proposed API contracts. Keep them centralized and adaptable to the actual backend routes. Do not assume these routes already exist.
+
+Handle:
+- Network errors.
+- Loading states.
+- Empty responses.
+- Invalid responses.
+- Server errors.
+- File downloads.
+- Timeouts.
+
+Never display a successful operation when the backend returns an error.
+
+If backend endpoints are not yet available, build a clearly separated demo data adapter with fictional sample data so the UI can be demonstrated. Switching to real API mode should not require rewriting the pages.
+
+## 17. Code Architecture
+
+Organize the project into reusable components.
+
+Suggested structure:
+
+src/
+  assets/
+  components/
+    layout/
+    common/
+    charts/
+    forms/
+    tables/
+    schema/
+    relationships/
+    anomalies/
+  pages/
+    Dashboard.jsx
+    SchemaStudio.jsx
+    RelationshipBuilder.jsx
+    ScenarioLab.jsx
+    GenerationStudio.jsx
+    DataPreview.jsx
+    QualityInspector.jsx
+    ExportCenter.jsx
+  services/
+    api.js
+    schemaService.js
+    generationService.js
+    validationService.js
+    exportService.js
+  hooks/
+  context/
+  utils/
+  styles/
+    global.css
+    variables.css
+  App.jsx
+  main.jsx
+
+This is a suggested structure. Adapt it to the existing repository if necessary.
+
+Keep components modular. Do not put the entire application into one large JSX file.
+
+## 18. Functional Requirements
+
+Every visible button must perform its intended action.
+
+Examples:
+- Add Field must add a field.
+- Delete must remove the selected field.
+- Import must open a file picker and parse the file.
+- Save must save the schema.
+- Add Relationship must create a relationship.
+- Profile selection must update the configuration.
+- Defect selection must update anomaly settings.
+- Generate must send a generation request.
+- Preview must show generated records.
+- Validate must run validation.
+- Download must download the actual file.
+- Navigation must open the correct page.
+
+Avoid:
+- Dead buttons.
+- Fake charts that contradict actual displayed data.
+- Repeated placeholder content.
+- Broken routes.
+- Fake progress bars that imply a backend operation completed.
+- Hardcoded success messages.
+- Unhandled errors.
+
+Use demo data only when clearly identified as demo data.
+
+## 19. Privacy and Security
+
+- Use entirely fictional synthetic records.
+- Do not require actual customer or employee data.
+- Do not encourage uploading production database dumps.
+- Validate file extensions and file sizes.
+- Never expose API keys or secrets in frontend code.
+- Do not place confidential data in local storage.
+- Use safe file handling and clear error messages.
+
+## 20. Final Deliverables
+
+Build the complete frontend application, including:
+
+1. All eight pages.
+2. Responsive navigation.
+3. Reusable components.
+4. Complete CSS styling.
+5. Schema import interface.
+6. Manual schema builder.
+7. Relationship editor.
+8. Scenario configuration.
+9. Anomaly Control Center.
+10. Generation interface.
+11. Data preview.
+12. Quality Inspector.
+13. Export Center.
+14. Four ready-made demo scenarios.
+15. API service layer.
+16. Clearly separated demo data mode.
+17. Proper loading, empty, success, and error states.
+
+## 21. Development Instructions
+
+Before writing code:
+
+1. Inspect the existing repository.
+2. Identify the current framework and folder structure.
+3. Identify existing components and dependencies.
+4. Preserve existing working code.
+5. Plan the implementation.
+
+Then implement the application in logical stages.
+
+After implementation:
+
+1. Install the necessary dependencies.
+2. Run the frontend.
+3. Fix all compilation errors.
+4. Check every page and navigation route.
+5. Test schema creation and import.
+6. Test adding and removing fields.
+7. Test relationship configuration.
+8. Test scenario and anomaly controls.
+9. Test demo generation workflows.
+10. Test data preview and filtering.
+11. Test validation displays.
+12. Test download interactions.
+13. Check responsive design.
+14. Verify that no buttons are dead.
+
+Provide a README with installation and run instructions.
+
+Do not stop after generating the dashboard. Complete the entire frontend application.
+
+## FINAL EXPECTATION
+
+Deliver a polished, fully navigable, functional SynthForge frontend that demonstrates the complete synthetic data generation lifecycle:
+
+**IMPORT SCHEMA → DEFINE RELATIONSHIPS → CONFIGURE RULES → INJECT ANOMALIES → GENERATE DATA → PREVIEW → VALIDATE → EXPORT.**
+
+The result should look and behave like a professional enterprise product suitable for a Wells Fargo hackathon demonstration.

@@ -1,0 +1,17 @@
+The SynthForge website is showing a completely white page.
+
+Chrome Console reports:
+
+`AppLayout.jsx:404 Uncaught ReferenceError: API_BASE_URL is not defined`
+
+Please fix this error carefully.
+
+1. Inspect `src/components/layout/AppLayout.jsx`, especially line 404 and its imports.
+2. Inspect `src/services/api.js` and check whether API_BASE_URL is already defined or exported under another name.
+3. Import the correct existing variable into AppLayout.jsx, or use the correct existing configuration.
+4. Do not create duplicate API configuration variables.
+5. Do not remove any existing features or change the UI design.
+6. Check for any other undefined variables in the affected component.
+7. Run `npm.cmd run build` and confirm that it succeeds.
+
+Make the changes directly in the existing project files.
